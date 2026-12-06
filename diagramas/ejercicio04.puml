@@ -1,0 +1,65 @@
+@startuml
+
+abstract class Videojuego {
+  -codigo : String
+  -titulo : String
+  -precio : double
+  -edadMinima : int
+  {abstract} +calcularPrecioFinal() : double
+}
+
+class VideojuegoDigital {
+  -tamanoGB : double
+  +calcularPrecioFinal() : double
+  +descargar() : void
+}
+
+class VideojuegoFisico {
+  -unidadesDisponibles : int
+  -costeEnvio : double
+  +calcularPrecioFinal() : double
+}
+
+interface Descargable {
+  +descargar() : void
+}
+
+class Usuario {
+  -nombre : String
+  -email : String
+  -password : String
+  +registrarse() : void
+  +iniciarSesion() : boolean
+}
+
+class Pedido {
+  -id : int
+  -fecha : Date
+  -estado : String
+}
+
+class LineaPedido {
+  -cantidad : int
+  -precioUnitario : double
+  +calcularSubtotal() : double
+}
+
+class ListaFavoritos {
+  -nombre : String
+  +agregarVideojuego() : void
+  +eliminarVideojuego() : void
+}
+
+Videojuego <|-- VideojuegoDigital
+Videojuego <|-- VideojuegoFisico
+
+Descargable <|.. VideojuegoDigital
+
+Usuario "1" *-- "0..*" Pedido
+Pedido "1" *-- "1..*" LineaPedido
+LineaPedido "0..*" --> "1" Videojuego
+
+Usuario "1" *-- "0..*" ListaFavoritos
+ListaFavoritos "0..*" -- "0..*" Videojuego
+
+@enduml
